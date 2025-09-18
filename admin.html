@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painel do Administrador - Beneditinos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Painel do Administrador</h1>
+    <nav>
+      <button id="btnLogout" class="btn">Sair</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="loginCard" class="card">
+      <h2>Entrar</h2>
+      <p class="muted">Use o e-mail e senha de administrador.</p>
+      <div class="form">
+        <label>E-mail
+          <input id="email" type="email" placeholder="admin@prefeitura.br" />
+        </label>
+        <label>Senha
+          <input id="password" type="password" placeholder="********" />
+        </label>
+        <button id="btnLogin" class="btn primary">Entrar</button>
+      </div>
+      <div id="loginError" class="error"></div>
+    </section>
+
+    <section id="adminCard" class="card hidden">
+      <div class="admin-grid">
+        <div>
+          <h3>Senha atual</h3>
+          <div class="current-number" id="admCurrent">—</div>
+          <div class="row">
+            <button id="btnProxima" class="btn primary">Chamar próxima</button>
+            <button id="btnRepetir" class="btn">Repetir chamada</button>
+          </div>
+        </div>
+        <div>
+          <h3>Fila</h3>
+          <ol id="filaLista" class="list"></ol>
+          <div class="row">
+            <button id="btnLimpar" class="btn danger">Limpar fila</button>
+            <button id="btnZerar" class="btn">Zerar contadores</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>Prefeitura de Beneditinos - Sistema de Senhas</small>
+  </footer>
+
+  <audio id="beep" preload="auto">
+    <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABYAAAABAAgAZGF0YQcAAAAA" type="audio/wav">
+  </audio>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
